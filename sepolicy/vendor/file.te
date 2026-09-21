@@ -23,3 +23,6 @@ type vendor_sensor_log_data_file, file_type, data_file_type;
 type vendor_thermal_data_file, file_type, data_file_type;
 
 type vendor_audio_cali_file, file_type;
+
+# Torch Control
+type sysfs_torch, sysfs_type, fs_type;

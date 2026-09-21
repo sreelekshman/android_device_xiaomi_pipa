@@ -1,1 +1,2 @@
 binder_call(cameraserver, hal_face_default)
+allow cameraserver sysfs_torch:file rw_file_perms;
