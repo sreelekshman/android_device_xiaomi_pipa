@@ -142,3 +142,12 @@ qcedev-mod_dlkm.ko
 qcrypto-msm_dlkm.ko
 qrng_dlkm.ko
 msm_kgsl.ko
+cnss_prealloc.ko
+cnss_utils.ko
+wlan_firmware_service.ko
+cnss_plat_ipc_qmi_svc.ko
+cnss_nl.ko
+cnss2.ko
+qca_cld3_wlan.ko
+btpower.ko
+bt_fm_slim.ko
