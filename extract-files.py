@@ -98,7 +98,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 namespace_imports = [
-    'hardware/qcom-caf/sm8250',
+    'hardware/qcom-caf/sm8250-6.12',
     'hardware/qcom-caf/wlan',
     'hardware/xiaomi',
     'hardware/qcom-caf/common/libqti-perfd-client',
