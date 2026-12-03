@@ -14,6 +14,9 @@
 # Charger
 /vendor/bin/batterysecret                                                                           u:object_r:vendor_batterysecret_exec:s0
 
+# Display
+/vendor/lib(64)?/libion_heaps\.so                                                                   u:object_r:same_process_hal_file:s0
+
 # Display Feature
 /vendor/bin/displayfeature                                                                          u:object_r:vendor_displayfeature_exec:s0
 /vendor/bin/hw/vendor\.xiaomi\.hardware\.displayfeature@1\.0-service                                u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
