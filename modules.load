@@ -143,6 +143,7 @@ qcrypto-msm_dlkm.ko
 qrng_dlkm.ko
 msm_kgsl.ko
 msm-vidc.ko
+frpc-adsprpc.ko
 cnss_prealloc.ko
 cnss_utils.ko
 wlan_firmware_service.ko
