@@ -91,6 +91,9 @@ on post-fs
     # set RLIMIT_MEMLOCK to 64KB
     setrlimit 8 65536 65536
     write /dev/ipa 1
+    write /sys/class/remoteproc/remoteproc0/recovery enabled
+    write /sys/class/remoteproc/remoteproc1/recovery enabled
+    write /sys/class/remoteproc/remoteproc2/recovery enabled
 
 on late-fs
     mount_all /vendor/etc/fstab.qcom --late
