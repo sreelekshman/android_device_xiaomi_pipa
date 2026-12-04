@@ -146,6 +146,7 @@ msm_kgsl.ko
 msm-vidc.ko
 frpc-adsprpc.ko
 sensors_ssc.ko
+camera.ko
 cnss_prealloc.ko
 cnss_utils.ko
 wlan_firmware_service.ko
