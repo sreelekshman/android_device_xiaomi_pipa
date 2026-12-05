@@ -77,6 +77,7 @@ smem.ko
 socinfo.ko
 spmi-pmic-arb.ko
 qcom_tsens.ko
+msm-tsens-driver.ko
 ufshcd-crypto-qti.ko
 ufs-qcom.ko
 msm_sharedmem.ko
