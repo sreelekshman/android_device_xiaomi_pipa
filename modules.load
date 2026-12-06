@@ -36,6 +36,7 @@ fsa4480_i2c.ko
 msm_drm.ko
 qcom-cpufreq-hw.ko
 zram.ko
+mhi_dev_satellite.ko
 mhi_dev_uci.ko
 mhi.ko
 rdbg.ko
