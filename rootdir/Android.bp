@@ -40,12 +40,6 @@ sh_binary {
     vendor: true,
 }
 
-sh_binary {
-    name: "init.qti.dcvs.sh",
-    src: "bin/init.qti.dcvs.sh",
-    vendor: true,
-}
-
 // fstab
 soong_config_module_type {
     name: "xiaomi_kona_rootdir_prebuilt_etc",

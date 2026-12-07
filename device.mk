@@ -314,8 +314,7 @@ PRODUCT_PACKAGES += \
     init.mi.btmac.sh \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
-    init.qcom.sh \
-    init.qti.dcvs.sh
+    init.qcom.sh
 
 PRODUCT_PACKAGES += \
     fstab.zram \
