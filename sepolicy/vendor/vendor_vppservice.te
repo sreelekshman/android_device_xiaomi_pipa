@@ -1,2 +1,4 @@
 # Allow reading ADSP files
 r_dir_file(vendor_vppservice, vendor_public_adsprpcd_file)
+
+allow vendor_vppservice dmabuf_system_heap_device:chr_file r_file_perms;

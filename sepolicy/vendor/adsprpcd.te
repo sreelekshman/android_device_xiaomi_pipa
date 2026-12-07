@@ -2,3 +2,5 @@ r_dir_file(vendor_adsprpcd, vendor_public_adsprpcd_file)
 
 # Allow adsprpcd to access GPU sysfs nodes
 r_dir_file(vendor_adsprpcd, vendor_sysfs_graphics)
+
+allow vendor_adsprpcd dmabuf_system_heap_device:chr_file r_file_perms;
