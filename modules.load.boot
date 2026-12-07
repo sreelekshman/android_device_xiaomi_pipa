@@ -33,6 +33,7 @@ msm_qmp.ko
 qcom-ipcc.ko
 qcom-spmi-pmic.ko
 qseecom_proxy.ko
+qrng_dlkm.ko
 cqhci.ko
 sdhci-msm.ko
 nvmem_qcom-spmi-sdam.ko
