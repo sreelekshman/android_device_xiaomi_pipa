@@ -10,11 +10,12 @@
 
 #define TORCH_BRIGHTNESS "brightness"
 #define TORCH_MAX_BRIGHTNESS "max_brightness"
-#define TOGGLE_SWITCH "/sys/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:switch_2/brightness"
+#define TORCH_MAX_MILLIAMP 500
+#define TORCH_STEP_MILLIAMP 5
 
 static std::string kTorchLedPaths[] = {
-        "/sys/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:torch_0",
-        "/sys/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,leds@d300/leds/led:torch_1",
+        "/sys/class/leds/white:flash-0",
+        "/sys/class/leds/white:flash-1",
 };
 
 /**
@@ -25,7 +26,6 @@ static void set(const std::string& path, const T& value) {
     std::ofstream file(path);
     file << value;
 }
-
 
 /**
  * Read value from the path and close file.
@@ -48,29 +48,31 @@ bool supportsSetTorchModeExt() {
 }
 
 int32_t getTorchDefaultStrengthLevelExt() {
-    return 80;
+    return 80 / TORCH_STEP_MILLIAMP;
 }
 
 int32_t getTorchMaxStrengthLevelExt() {
-    // 200 (out of 500) is a sane max brightness
-    return 200;
+    return 200 / TORCH_STEP_MILLIAMP;
+}
+
+static int32_t maxBrightness() {
+    return get(kTorchLedPaths[0] + "/" + TORCH_MAX_BRIGHTNESS, 255);
 }
 
 int32_t getTorchStrengthLevelExt() {
     // We write same value in the both LEDs,
     // so get from one.
-    auto node = kTorchLedPaths[0] + "/" + TORCH_BRIGHTNESS;
-    return get(node, 0);
+    auto brightness = get(kTorchLedPaths[0] + "/" + TORCH_BRIGHTNESS, 0);
+    return brightness * TORCH_MAX_MILLIAMP / maxBrightness() / TORCH_STEP_MILLIAMP;
 }
 
 void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
-    set(TOGGLE_SWITCH, 0);
+    int32_t milliamp = enabled ? torchStrength * TORCH_STEP_MILLIAMP : 0;
+    // Round up so the driver's 5 mA truncation lands exactly on the requested step.
+    int32_t brightness = (milliamp * maxBrightness() + TORCH_MAX_MILLIAMP - 1) / TORCH_MAX_MILLIAMP;
     for (auto& path : kTorchLedPaths) {
-        auto node = path + "/" + TORCH_BRIGHTNESS;
-        set(node, torchStrength);
+        set(path + "/" + TORCH_BRIGHTNESS, brightness);
     }
-    if (enabled)
-        set(TOGGLE_SWITCH, 255);
 }
 
 void setTorchModeExt(bool enabled) {
