@@ -57,8 +57,6 @@ qcom-dcvs.ko
 qcom-pmu-lib.ko
 qcom_scmi_client.ko
 mem_buf_dev.ko
-mem_buf.ko
-mem_buf_msgq.ko
 cmd-db.ko
 crm-v2.ko
 debug_symbol.ko
