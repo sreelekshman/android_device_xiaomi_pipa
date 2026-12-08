@@ -15,3 +15,6 @@ r_dir_file(hal_mlipay_default, firmware_file)
 # Let the mlipay HAL read and write IFAA props
 get_prop(hal_mlipay_default, vendor_fingerprint_prop)
 set_prop(hal_mlipay_default, vendor_tee_listener_prop)
+
+allow hal_mlipay_default vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
+allow hal_mlipay_default vendor_dmabuf_qseecom_ta_heap_device:chr_file r_file_perms;

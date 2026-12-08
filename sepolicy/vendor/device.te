@@ -15,3 +15,8 @@ type xiaomi_keyboard_device, dev_type;
 # DMA-BUF heaps
 type vendor_dmabuf_qseecom_heap_device, dmabuf_heap_device_type, dev_type;
 type vendor_dmabuf_qseecom_ta_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_adsp_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_display_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_secure_cdsp_heap_device, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_secure_non_pixel, dmabuf_heap_device_type, dev_type;
+type vendor_dmabuf_secure_pixel, dmabuf_heap_device_type, dev_type;

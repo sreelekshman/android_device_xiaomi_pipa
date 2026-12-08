@@ -15,6 +15,11 @@
 /vendor/bin/batterysecret                                                                           u:object_r:vendor_batterysecret_exec:s0
 
 # DMA-BUF heaps
+/dev/dma_heap/qcom,adsp                                                                             u:object_r:vendor_dmabuf_adsp_heap_device:s0
+/dev/dma_heap/qcom,display                                                                          u:object_r:vendor_dmabuf_display_heap_device:s0
+/dev/dma_heap/qcom,secure-cdsp                                                                      u:object_r:vendor_dmabuf_secure_cdsp_heap_device:s0
+/dev/dma_heap/qcom,secure-non-pixel                                                                 u:object_r:vendor_dmabuf_secure_non_pixel:s0
+/dev/dma_heap/qcom,secure-pixel                                                                     u:object_r:vendor_dmabuf_secure_pixel:s0
 /dev/dma_heap/qcom,system                                                                           u:object_r:dmabuf_system_heap_device:s0
 /dev/dma_heap/qcom,system-uncached                                                                  u:object_r:dmabuf_system_heap_device:s0
 /dev/dma_heap/qcom,qseecom                                                                          u:object_r:vendor_dmabuf_qseecom_heap_device:s0

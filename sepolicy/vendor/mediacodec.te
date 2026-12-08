@@ -1,0 +1,4 @@
+allow mediacodec vendor_dmabuf_display_heap_device:chr_file r_file_perms;
+allow mediacodec vendor_dmabuf_secure_non_pixel:chr_file r_file_perms;
+allow mediacodec vendor_dmabuf_secure_pixel:chr_file r_file_perms;
+allow mediacodec dmabuf_system_secure_heap_device:chr_file r_file_perms;

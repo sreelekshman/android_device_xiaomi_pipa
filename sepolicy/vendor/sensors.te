@@ -1,2 +1,4 @@
 # Allow sensors to access backlight sysfs state
 r_dir_file(vendor_sensors, vendor_sysfs_graphics)
+
+allow vendor_sensors dmabuf_system_heap_device:chr_file r_file_perms;
