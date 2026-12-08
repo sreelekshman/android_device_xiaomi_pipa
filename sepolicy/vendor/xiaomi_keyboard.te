@@ -33,5 +33,5 @@ set_prop(system_app, vendor_pen_prop)
 set_prop(system_app, vendor_keyboard_prop)
 
 # vendor_init
-get_prop(vendor_init, vendor_pen_prop)
+set_prop(vendor_init, vendor_pen_prop)
 get_prop(vendor_init, vendor_keyboard_prop)
