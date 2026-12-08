@@ -14,3 +14,8 @@ set_prop(vendor_init, vendor_fingerprint_prop)
 
 # schedtune
 allow vendor_init device:file { create read write };
+
+# Stage the speaker calibration for the kernel
+r_dir_file(vendor_init, vendor_persist_audio_file)
+allow vendor_init vendor_audio_cali_file:dir create_dir_perms;
+allow vendor_init vendor_audio_cali_file:file create_file_perms;

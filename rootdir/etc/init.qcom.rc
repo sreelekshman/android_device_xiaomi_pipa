@@ -49,6 +49,10 @@ on post-fs
     chmod 0644 /mnt/vendor/dsp/fastrpc_shell_3
     mount none /mnt/vendor/dsp/fastrpc_shell_3 /vendor/dsp/cdsp/fastrpc_shell_3 bind
 
+    # The kernel may not read persist
+    mkdir /dev/audio_cali 0700 root root
+    copy /mnt/vendor/persist/audio/aw_cali.bin /dev/audio_cali/aw_cali.bin
+
 on early-boot
     # set RLIMIT_MEMLOCK to 64KB
     setrlimit 8 65536 65536
