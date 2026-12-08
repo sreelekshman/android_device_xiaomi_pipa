@@ -10,12 +10,12 @@
 
 #define TORCH_BRIGHTNESS "brightness"
 #define TORCH_MAX_BRIGHTNESS "max_brightness"
-#define TORCH_MAX_MILLIAMP 500
+// led-max-microamp of the LED in the device tree
+#define TORCH_MAX_MILLIAMP 300
 #define TORCH_STEP_MILLIAMP 5
 
 static std::string kTorchLedPaths[] = {
         "/sys/class/leds/white:flash-0",
-        "/sys/class/leds/white:flash-1",
 };
 
 /**
@@ -48,11 +48,11 @@ bool supportsSetTorchModeExt() {
 }
 
 int32_t getTorchDefaultStrengthLevelExt() {
-    return 80 / TORCH_STEP_MILLIAMP;
+    return 150 / TORCH_STEP_MILLIAMP;
 }
 
 int32_t getTorchMaxStrengthLevelExt() {
-    return 200 / TORCH_STEP_MILLIAMP;
+    return TORCH_MAX_MILLIAMP / TORCH_STEP_MILLIAMP;
 }
 
 static int32_t maxBrightness() {
@@ -60,8 +60,6 @@ static int32_t maxBrightness() {
 }
 
 int32_t getTorchStrengthLevelExt() {
-    // We write same value in the both LEDs,
-    // so get from one.
     auto brightness = get(kTorchLedPaths[0] + "/" + TORCH_BRIGHTNESS, 0);
     return brightness * TORCH_MAX_MILLIAMP / maxBrightness() / TORCH_STEP_MILLIAMP;
 }
