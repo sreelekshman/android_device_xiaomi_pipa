@@ -66,3 +66,8 @@ vendor.sys.thermal.                                                             
 # Xiaomi Parts
 persist.vendor.parts.pen                                                                            u:object_r:vendor_pen_prop:s0
 persist.vendor.parts.keyboard                                                                       u:object_r:vendor_keyboard_prop:s0
+
+# Display Feature
+persist.vendor.dfps.level                                                                           u:object_r:vendor_display_prop:s0
+persist.vendor.power.dfps.level                                                                     u:object_r:vendor_display_prop:s0
+persist.vendor.video.dfps.level                                                                     u:object_r:vendor_display_prop:s0

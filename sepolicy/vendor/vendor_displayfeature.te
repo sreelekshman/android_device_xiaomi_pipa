@@ -10,3 +10,5 @@ binder_call(vendor_displayfeature, hwservicemanager)
 binder_call(vendor_displayfeature, vendor_hal_displayfeature_xiaomi_default)
 
 allow vendor_displayfeature vendor_hal_displayfeature_xiaomi_hwservice:hwservice_manager find;
+
+add_service(vendor_displayfeature, vendor_displayfeature_service)
