@@ -20,6 +20,7 @@ spi-msm-geni.ko
 panel_event_notifier.ko
 i2c-msm-geni.ko
 qcom_va_minidump.ko
+ktz8866.ko
 qcom_glink.ko
 qcom_glink_smem.ko
 qcom_smd.ko
