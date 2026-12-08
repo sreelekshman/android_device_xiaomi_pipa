@@ -173,4 +173,5 @@ wsa_macro_dlkm.ko
 wcd938x_dlkm.ko
 wcd938x_slave_dlkm.ko
 native_dlkm.ko
+aw882xx_dlkm.ko
 machine_dlkm.ko
