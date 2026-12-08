@@ -88,3 +88,8 @@ gunyah_loader.ko
 sched-walt.ko
 qcom_ipc_logging.ko
 qrtr.ko
+reboot-mode.ko
+qcom-pon.ko
+pm8941-pwrkey.ko
+pinctrl-spmi-gpio.ko
+refgen.ko

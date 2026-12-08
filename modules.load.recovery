@@ -88,11 +88,17 @@ gunyah_loader.ko
 sched-walt.ko
 qcom_ipc_logging.ko
 qrtr.ko
+reboot-mode.ko
+qcom-pon.ko
+pm8941-pwrkey.ko
+pinctrl-spmi-gpio.ko
+refgen.ko
 phy-msm-snps-hs.ko
 qcom-vadc-common.ko
 qcom-spmi-adc5.ko
 qcom-spmi-adc-tm5.ko
 qpnp-revid.ko
+qpnp-pbs.ko
 qpnp-smb5-main.ko
 qpnp-fg-gen4-main.ko
 qpnp-qnovo5-main.ko
