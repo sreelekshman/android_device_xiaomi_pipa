@@ -71,6 +71,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('gettid: 1'),
     'vendor/etc/seccomp_policy/codec2.vendor.base-arm.policy': blob_fixup()
         .regex_replace(r'mremap: arg3 == 3\n', 'mremap: arg3 == 3 || arg3 == MREMAP_MAYMOVE\n'),
+    ('vendor/lib/libC2D2.so', 'vendor/lib/libc2d30_bltlib.so'): blob_fixup()
+        .replace_needed('libgsl.so', 'libgsl_c2d.so'),
     'vendor/lib64/libcamera2ndk_vendor-v33.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/lib64/libstfaceunlockppl.so': blob_fixup()
@@ -89,6 +91,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib/libcdsprpc.so',
         'vendor/lib/libfastcvopt.so',
         'vendor/lib/libgsl.so',
+        'vendor/lib/libgsl_c2d.so',
         'vendor/lib/libmdsprpc.so',
         'vendor/lib/libscveCommon.so',
         'vendor/lib/libsdsprpc.so',
