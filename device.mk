@@ -170,6 +170,9 @@ PRODUCT_COPY_FILES += \
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
+PRODUCT_PACKAGES += \
+    libion_heaps
+
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \
