@@ -81,6 +81,49 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcrypto_shim.so'),
     'vendor/lib64/mediadrm/libwvdrmengine.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    (
+        'vendor/lib/libacdbloader.so',
+        'vendor/lib/libadsprpc.so',
+        'vendor/lib/libcdsprpc.so',
+        'vendor/lib/libfastcvopt.so',
+        'vendor/lib/libgsl.so',
+        'vendor/lib/libmdsprpc.so',
+        'vendor/lib/libOmxAacDec.so',
+        'vendor/lib/libOmxAlacDec.so',
+        'vendor/lib/libOmxAmrDec.so',
+        'vendor/lib/libOmxAmrwbplusDec.so',
+        'vendor/lib/libOmxApeDec.so',
+        'vendor/lib/libOmxG711Dec.so',
+        'vendor/lib/libOmxWmaDec.so',
+        'vendor/lib/libscveCommon.so',
+        'vendor/lib/libsdsprpc.so',
+        'vendor/lib/libvpplibrary.so',
+        'vendor/lib/libwfdcommonutils_proprietary.so',
+        'vendor/lib/libwfdutils_proprietary.so',
+        'vendor/lib64/com.qti.feature2.anchorsync.so',
+        'vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so',
+        'vendor/lib64/libadsprpc.so',
+        'vendor/lib64/libcdsprpc.so',
+        'vendor/lib64/libcdsprpc_system.so',
+        'vendor/lib64/libcpion.so',
+        'vendor/lib64/libcvp2.so',
+        'vendor/lib64/libcvpcpuRev_skel.so',
+        'vendor/lib64/libfastcvopt.so',
+        'vendor/lib64/libgsl.so',
+        'vendor/lib64/lib-imsvtcore.so',
+        'vendor/lib64/libkeymasterdeviceutils.so',
+        'vendor/lib64/libmdsprpc.so',
+        'vendor/lib64/libmialgoengine.so',
+        'vendor/lib64/libmi_supernight_raw.so',
+        'vendor/lib64/libQSEEComAPI.so',
+        'vendor/lib64/librawnrv2_shared.so',
+        'vendor/lib64/libscveCommon.so',
+        'vendor/lib64/libsdsprpc.so',
+        'vendor/lib64/libsecureui.so',
+        'vendor/lib64/libspcom.so',
+        'vendor/lib64/libvpplibrary.so',
+    ): blob_fixup()
+        .replace_needed('libion.so', 'libion_heaps.so'),
 }  # fmt: skip
 
 
@@ -98,6 +141,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 namespace_imports = [
+    'device/xiaomi/pipa',
     'hardware/qcom-caf/sm8250-6.12',
     'hardware/qcom-caf/wlan',
     'hardware/xiaomi',
