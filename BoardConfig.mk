@@ -177,6 +177,9 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
+# RIL
+$(call soong_config_set,rmnetctl,old_rmnet_data,true)
+
 # Rootdir
 ifeq ($(TARGET_IS_VAB),true)
 SOONG_CONFIG_XIAOMI_KONA_PARTITION_SCHEME := vab
