@@ -16,11 +16,13 @@ AB_OTA_PARTITIONS += \
     odm \
     product \
     system \
+    system_dlkm \
     system_ext \
     vbmeta \
     vbmeta_system \
     vendor \
-    vendor_boot
+    vendor_boot \
+    vendor_dlkm
 else
 AB_OTA_UPDATER := false
 endif
@@ -127,8 +129,8 @@ endif
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_USES_METADATA_PARTITION := true
 
-SSI_PARTITIONS := product system system_ext
-TREBLE_PARTITIONS := odm vendor
+SSI_PARTITIONS := product system system_dlkm system_ext
+TREBLE_PARTITIONS := odm vendor vendor_dlkm
 ALL_PARTITIONS := $(SSI_PARTITIONS) $(TREBLE_PARTITIONS)
 
 $(foreach p, $(call to-upper, $(SSI_PARTITIONS)), \
