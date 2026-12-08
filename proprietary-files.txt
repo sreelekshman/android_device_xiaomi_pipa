@@ -601,39 +601,51 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
 
-# Graphics (Adreno)
-vendor/lib/egl/eglSubDriverAndroid.so
-vendor/lib/egl/libEGL_adreno.so;SYMLINK=vendor/lib/libEGL_adreno.so
-vendor/lib/egl/libGLESv1_CM_adreno.so
-vendor/lib/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib/libGLESv2_adreno.so
-vendor/lib/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib/libq3dtools_adreno.so
-vendor/lib/egl/libq3dtools_esx.so
+# Graphics (Adreno) - from xiaomi sm8450-common, TheMuppets lineage-23.2 5389f7a6eca1 (diting OS2.0.205.0.VLFMIXM), V@0615.95
+vendor/lib/egl/eglSubDriverAndroid.so|6b45e7997f1f75f849eefded19dcdd048af5e498
+vendor/lib/egl/libEGL_adreno.so;SYMLINK=vendor/lib/libEGL_adreno.so|26b43987d78516aa4b9e948960a7d9106c48e256
+vendor/lib/egl/libGLESv1_CM_adreno.so|eb02bf0adfe2c71a3f58c486e243b64ce7044f0c
+vendor/lib/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib/libGLESv2_adreno.so|364d431bd8ca468dd87731f8913c60ab91b1e76b
+vendor/lib/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib/libq3dtools_adreno.so|1dbbdf989236564dd6e7b9542ab2ffbd744b6e4c
+vendor/lib/egl/libq3dtools_esx.so|711bf0980af7f5596f87014a5ca71a1f360e59c2
+vendor/lib/libCB.so|681ca0cf1b5809a837001e2be4488b1ddc6c784b
+vendor/lib/libOpenCL.so|801f25596929a2f1ba990759412fc937d7115ed1
+vendor/lib/libadreno_app_profiles.so|fa6dad907b23be9fc31e97be9fff988731bd08ba
+vendor/lib/libadreno_utils.so|8457d875a8658b1af632dac1c1a63586635095db
+vendor/lib/libgpudataproducer.so|94667c10e51109843bc6da2bc7845fcf3e24c56b
+vendor/lib/libgsl.so|081ec67072c88b00e8356b005ef9aa5fd3db6880
+vendor/lib/libkcl.so|c9025ad7fff856393f9e28367ce6a1e51b61eee0
+vendor/lib/libkernelmanager.so|d4752ac743de6a1726edf6dc4cc6d33661d67302
+vendor/lib/libllvm-glnext.so|b8935bd083dda364fc24fb877e392e0753ef6b07
+vendor/lib/libllvm-qcom.so|2f6857e33e80a275f3cd6f342347ef1571d74592
+vendor/lib/libllvm-qgl.so|0b344ee9026a2a33f4a6523532e69c4e8f878818
+vendor/lib/vendor.qti.qspmhal@1.0.so|fa606651599b18b997c98cb9f62c5b8299e05087
+vendor/lib64/egl/eglSubDriverAndroid.so|21a3366b1c72b557bb5183c32e10196f42ac658f
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|579730142b5d41bd890530861cb8efdeef4b83e9
+vendor/lib64/egl/libGLESv1_CM_adreno.so|29a64765d2b5d35261ec98ed68031d5699954307
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|5d3275a61820cfa4416075c310e050d7f648376d
+vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|7b1bca9132cb906613aac175b2fa9cc3eda3a55f
+vendor/lib64/egl/libq3dtools_esx.so|a1828e7832df78e85a2169a29b7463137f25d19a
+vendor/lib64/libCB.so|d2b35f5ed331f58bcd7c308dcc1068163e794044
+vendor/lib64/libOpenCL.so|454b8aaada3a5c449ae90e2232eb761e743fda06
+vendor/lib64/libadreno_app_profiles.so|a538ddbc811072f7090dc2cbd8246afd64a79e92
+vendor/lib64/libadreno_utils.so|fcf178d697aedb91dbf067a7b4f5c82482a8cae3
+vendor/lib64/libgpudataproducer.so|bb781de839f333135593a2922855cb6a66554fd3
+vendor/lib64/libgsl.so|bad86144a8ab801af26a91c81770f88e4ad8f32a
+vendor/lib64/libkcl.so|a82211064a4f963a023b3d74694cf2026a314943
+vendor/lib64/libkernelmanager.so|a6984e71e452d58fd282b323d8ebcce771dea252
+vendor/lib64/libllvm-glnext.so|affaa021ab9f79d676cce5cca429c2d5c8301be8
+vendor/lib64/libllvm-qcom.so|210fdef3513ca2dc022e54b50779c0024a6c6730
+vendor/lib64/libllvm-qgl.so|dc95fedf38d99736467892ee40a3169914cd86d1
+vendor/lib64/vendor.qti.qspmhal@1.0.so|c4483c88346e8aee18eb34ba097d9ec784b4d571
+
+# Graphics (Adreno, 2D blitter and tools)
 vendor/lib/libC2D2.so
-vendor/lib/libCB.so
-vendor/lib/libOpenCL.so
 vendor/lib/libVkLayer_q3dtools.so
-vendor/lib/libadreno_utils.so
-vendor/lib/libc2d30_bltlib.so
-vendor/lib/libgpudataproducer.so
-vendor/lib/libgsl.so
-vendor/lib/libllvm-glnext.so
-vendor/lib/libllvm-qcom.so
-vendor/lib64/egl/eglSubDriverAndroid.so
-vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so
-vendor/lib64/egl/libGLESv1_CM_adreno.so
-vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so
-vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so
-vendor/lib64/egl/libq3dtools_esx.so
+vendor/lib/libc2d30_bltlib.so;DISABLE_CHECKELF
 vendor/lib64/libC2D2.so
-vendor/lib64/libCB.so
-vendor/lib64/libOpenCL.so
 vendor/lib64/libVkLayer_q3dtools.so
-vendor/lib64/libadreno_utils.so
 vendor/lib64/libc2d30_bltlib.so
-vendor/lib64/libgpudataproducer.so
-vendor/lib64/libgsl.so
-vendor/lib64/libllvm-glnext.so
-vendor/lib64/libllvm-qcom.so
 
 # Graphics (Adreno firmware)
 vendor/firmware/a650_gmu.bin
@@ -644,9 +656,8 @@ vendor/firmware/a650_zap.b02
 vendor/firmware/a650_zap.elf
 vendor/firmware/a650_zap.mdt
 
-# Graphics (Vulkan)
-vendor/lib/hw/vulkan.adreno.so
-vendor/lib64/hw/vulkan.adreno.so
+# Graphics (Vulkan) - from xiaomi sm8450-common, as the Adreno libraries; it has no 32 bit driver
+vendor/lib64/hw/vulkan.adreno.so|0b02ded45784a003a6df908122d1beabeaca6717
 
 # GNSS
 vendor/app/CACertService/CACertService.apk
