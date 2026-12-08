@@ -69,6 +69,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.*seclabel u:r:mi_thermald:s0\n', ''),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
         .add_line_if_missing('gettid: 1'),
+    'vendor/etc/seccomp_policy/codec2.vendor.base-arm.policy': blob_fixup()
+        .regex_replace(r'mremap: arg3 == 3\n', 'mremap: arg3 == 3 || arg3 == MREMAP_MAYMOVE\n'),
     'vendor/lib64/libcamera2ndk_vendor-v33.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/lib64/libstfaceunlockppl.so': blob_fixup()
