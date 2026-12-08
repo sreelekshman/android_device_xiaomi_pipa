@@ -99,7 +99,8 @@ on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
     chmod 0644 /dev/elliptic0
     chmod 0644 /dev/elliptic1
-    # Enable WLAN cold boot calibration
+    # Enable WLAN SSR recovery and cold boot calibration
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6390/recovery 1
     write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6390/fs_ready 1
     chmod 0660 /dev/ir_spi
     #sensors diag2bugreport log dir
