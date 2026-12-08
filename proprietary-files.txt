@@ -647,9 +647,11 @@ vendor/lib64/libC2D2.so
 vendor/lib64/libVkLayer_q3dtools.so
 vendor/lib64/libc2d30_bltlib.so
 
+# Graphics (Adreno microcode) - from linux-firmware ffdb342f8db5, qcom/a650_sqe.fw
+vendor/firmware/a650_sqe.fw|8fc431f00e9d2c4729912c53a7bbadffbc0ef5d0
+
 # Graphics (Adreno firmware)
 vendor/firmware/a650_gmu.bin
-vendor/firmware/a650_sqe.fw
 vendor/firmware/a650_zap.b00
 vendor/firmware/a650_zap.b01
 vendor/firmware/a650_zap.b02
