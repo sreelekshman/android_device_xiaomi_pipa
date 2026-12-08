@@ -112,6 +112,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_VENDOR_PROPERTIES += \
     debug.graphics.game_default_frame_rate.disabled=1
 
+# The display ID ends with the DRM encoder index, which is 2 on 6.12 and was 1
+# on 4.19, the kernel the stock configs are named for.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/pipa/proprietary/vendor/etc/displayconfig/display_id_4630946808805831297.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946808805831298.xml \
+    vendor/xiaomi/pipa/proprietary/vendor/etc/displayconfig/display_id_4630946922172900481.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946922172900482.xml
+
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer-service
 
