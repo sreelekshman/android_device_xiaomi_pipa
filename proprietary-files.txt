@@ -1195,6 +1195,12 @@ vendor/bin/toucheventcheck
 vendor/etc/init/vendor.xiaomi.hardware.touchfeature@1.0-service.rc
 vendor/lib64/hw/vendor.xiaomi.hardware.touchfeature@1.0-impl.so
 
+# Touchscreen firmware - from the ihex files of the 4.19 nt36532 driver
+vendor/firmware/novatek_nt36532_m82_fw_csot.bin|7bc4679b0df5c6640a34e1b1e1a662e37f527432
+vendor/firmware/novatek_nt36532_m82_fw_tm.bin|f73ce860b22e0e56a286cf91701089e9ebc49bc0
+vendor/firmware/novatek_nt36532_m82_mp_csot.bin|4442af67b204828ea51af92c5c2c91e2da712098
+vendor/firmware/novatek_nt36532_m82_mp_tm.bin|46e8cee228fa8665f15e1a1c36deff76623d123f
+
 # Trusted Execution Environment connector
 vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service
 vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc

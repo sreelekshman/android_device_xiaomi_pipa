@@ -18,6 +18,7 @@ sg.ko
 msm_gpi.ko
 spi-msm-geni.ko
 panel_event_notifier.ko
+nt36532.ko
 i2c-msm-geni.ko
 qcom_va_minidump.ko
 ktz8866.ko

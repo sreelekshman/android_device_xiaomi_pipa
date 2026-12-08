@@ -362,6 +362,10 @@ PRODUCT_BOOT_JARS += \
     telephony-ext \
     xiaomi-telephony-stub
 
+# Touchscreen
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,novatek_nt36532_*.bin,vendor/xiaomi/pipa/proprietary/vendor/firmware,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware)
+
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
