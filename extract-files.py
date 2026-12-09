@@ -85,6 +85,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcrypto_shim.so'),
     'vendor/lib64/mediadrm/libwvdrmengine.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
+    'vendor/lib64/sensors.ssc.so': blob_fixup()
+        .sig_replace('f4 03 00 aa 15 01 80 52', 'f4 03 00 aa 35 00 80 52'),
     (
         'vendor/lib/libacdbloader.so',
         'vendor/lib/libadsprpc.so',
