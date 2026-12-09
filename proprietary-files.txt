@@ -857,8 +857,6 @@ vendor/lib64/unnhal-acc-hvx.so
 vendor/bin/nv_mac
 
 # Peripheral manager
-vendor/bin/pm-proxy
-vendor/bin/pm-service
 vendor/lib64/libperipheral_client.so
 
 # Power-off alarm
