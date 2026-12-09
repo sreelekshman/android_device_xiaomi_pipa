@@ -119,6 +119,7 @@ done
 
 echo 4000 > "$bus_dcvs/L3/soc:qcom,memlat:l3:gold/ipm_ceil"
 echo 20000 > "$bus_dcvs/L3/soc:qcom,memlat:l3:prime/ipm_ceil"
+echo 50 > "$bus_dcvs/DDRQOS/soc:qcom,memlat:ddrqos:gold/ipm_ceil"
 
 echo N > /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
 
