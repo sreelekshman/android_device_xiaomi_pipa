@@ -20,16 +20,23 @@ public final class BigCoresTouchUtils {
 
     public static final String PREF_KEY = "big_cores_touch_key";
 
-    private static final String PATH = "/sys/devices/system/cpu/cpu_boost/sched_boost_on_input";
+    private static final String PATH_612 = "/proc/sys/walt/input_boost/sched_boost_on_input";
+    private static final String PATH_419 = "/sys/devices/system/cpu/cpu_boost/sched_boost_on_input";
 
     private BigCoresTouchUtils() {}
 
+    private static String resolvePath() {
+        return FileUtils.firstExistingPath(PATH_612, PATH_419);
+    }
+
     public static boolean isSupported() {
-        return FileUtils.fileExists(PATH);
+        return resolvePath() != null;
     }
 
     public static void apply(boolean enabled) {
-        FileUtils.writeLine(PATH, enabled ? "1" : "0");
+        String path = resolvePath();
+        if (path == null) return;
+        FileUtils.writeLine(path, enabled ? "1" : "0");
         Log.i(TAG, "Big cores on touch: " + enabled);
     }
 

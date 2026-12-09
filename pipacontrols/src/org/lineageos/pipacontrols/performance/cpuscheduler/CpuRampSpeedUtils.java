@@ -12,9 +12,8 @@ import android.util.Log;
 
 import androidx.preference.PreferenceManager;
 
+import org.lineageos.pipacontrols.performance.cpugovernor.CpuGovernorUtils;
 import org.lineageos.pipacontrols.utils.FileUtils;
-
-import java.io.File;
 
 public final class CpuRampSpeedUtils {
 
@@ -26,31 +25,45 @@ public final class CpuRampSpeedUtils {
     public static final String PRESET_DEFAULT    = "default";
     public static final String PRESET_RESPONSIVE = "responsive";
 
-    private static final String BASE = "/sys/devices/system/cpu/";
+    private static final String CPU_BASE    = "/sys/devices/system/cpu/";
+    private static final String POLICY_BASE = "/sys/devices/system/cpu/cpufreq/";
+    private static final String[] POLICIES  = { "policy0", "policy4", "policy7" };
+    private static final String[] CPUS      = { "cpu0", "cpu4", "cpu7" };
 
     private CpuRampSpeedUtils() {}
 
-    // Check directory exists — not a specific file that only exists when schedutil is active
+    private static String resolveClusterDir(int clusterIdx) {
+        String policy = POLICIES[clusterIdx];
+        String cpu    = CPUS[clusterIdx];
+        return FileUtils.firstExistingPath(
+                POLICY_BASE + policy + "/walt",
+                POLICY_BASE + policy + "/schedutil",
+                CPU_BASE + cpu + "/cpufreq/schedutil");
+    }
+
+    // Supported when WALT or schedutil tunable directories exist or either governor is available
     public static boolean isSupported() {
-        return new File(BASE + "cpu0/cpufreq/schedutil").exists();
+        return resolveClusterDir(0) != null
+                || CpuGovernorUtils.hasGovernor(CpuGovernorUtils.GOV_WALT)
+                || CpuGovernorUtils.hasGovernor(CpuGovernorUtils.GOV_SCHEDUTIL);
     }
 
     public static void apply(String preset) {
         switch (preset) {
             case PRESET_BATTERY:
-                writeCluster("cpu0", 1075200, 95, 0);
-                writeCluster("cpu4", 1401600, 95, 0);
-                writeCluster("cpu7", 1401600, 95, 0);
+                writeCluster(0, 1075200, 95, 0);
+                writeCluster(1, 1401600, 95, 0);
+                writeCluster(2, 1401600, 95, 0);
                 break;
             case PRESET_RESPONSIVE:
-                writeCluster("cpu0", 1401600, 70, 5000);
-                writeCluster("cpu4", 1766400, 70, 5000);
-                writeCluster("cpu7", 1862400, 70, 5000);
+                writeCluster(0, 1401600, 70, 5000);
+                writeCluster(1, 1766400, 70, 5000);
+                writeCluster(2, 1862400, 70, 5000);
                 break;
             default:
-                writeCluster("cpu0", 1248000, 90, 0);
-                writeCluster("cpu4", 1574400, 90, 0);
-                writeCluster("cpu7", 1632000, 90, 0);
+                writeCluster(0, 1248000, 90, 0);
+                writeCluster(1, 1574400, 90, 0);
+                writeCluster(2, 1632000, 90, 0);
                 break;
         }
         Log.i(TAG, "CPU ramp speed preset applied: " + preset);
@@ -62,10 +75,15 @@ public final class CpuRampSpeedUtils {
         apply(prefs.getString(PREF_KEY, PRESET_DEFAULT));
     }
 
-    private static void writeCluster(String cpu, int hispeedFreq, int hispeedLoad, int downRateLimit) {
-        String base = BASE + cpu + "/cpufreq/schedutil/";
-        FileUtils.writeLine(base + "hispeed_freq",       String.valueOf(hispeedFreq));
-        FileUtils.writeLine(base + "hispeed_load",       String.valueOf(hispeedLoad));
-        FileUtils.writeLine(base + "down_rate_limit_us", String.valueOf(downRateLimit));
+    private static void writeCluster(int clusterIdx, int hispeedFreq,
+                                     int hispeedLoad, int downRateLimit) {
+        String dir = resolveClusterDir(clusterIdx);
+        if (dir == null) {
+            Log.w(TAG, "No active WALT/schedutil tunable directory for " + POLICIES[clusterIdx]);
+            return;
+        }
+        FileUtils.writeLine(dir + "/hispeed_freq",       String.valueOf(hispeedFreq));
+        FileUtils.writeLine(dir + "/hispeed_load",       String.valueOf(hispeedLoad));
+        FileUtils.writeLine(dir + "/down_rate_limit_us", String.valueOf(downRateLimit));
     }
 }

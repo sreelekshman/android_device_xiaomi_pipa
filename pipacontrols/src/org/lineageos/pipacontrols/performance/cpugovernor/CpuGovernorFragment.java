@@ -16,6 +16,9 @@ import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.pipacontrols.R;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CpuGovernorFragment extends SettingsBasePreferenceFragment
         implements Preference.OnPreferenceChangeListener {
 
@@ -36,8 +39,31 @@ public class CpuGovernorFragment extends SettingsBasePreferenceFragment
             return;
         }
 
+        CharSequence[] allEntries = mGovPref.getEntries();
+        CharSequence[] allValues  = mGovPref.getEntryValues();
+        List<CharSequence> filteredEntries = new ArrayList<>();
+        List<CharSequence> filteredValues  = new ArrayList<>();
+        for (int i = 0; i < allValues.length; i++) {
+            String gov = allValues[i].toString();
+            if (CpuGovernorUtils.hasGovernor(gov)) {
+                filteredEntries.add(allEntries[i]);
+                filteredValues.add(allValues[i]);
+            }
+        }
+        if (!filteredValues.isEmpty()) {
+            mGovPref.setEntries(filteredEntries.toArray(new CharSequence[0]));
+            mGovPref.setEntryValues(filteredValues.toArray(new CharSequence[0]));
+        }
+
+        String defaultGov = CpuGovernorUtils.getDefaultGovernor();
+        String current = mGovPref.getValue();
+        if (current == null || !CpuGovernorUtils.hasGovernor(current)) {
+            mGovPref.setValue(defaultGov);
+            current = defaultGov;
+        }
+
         mGovPref.setOnPreferenceChangeListener(this);
-        updateSummary(mGovPref.getValue());
+        updateSummary(current);
     }
 
     @Override

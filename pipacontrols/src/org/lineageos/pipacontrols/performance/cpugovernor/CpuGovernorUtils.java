@@ -20,6 +20,7 @@ public final class CpuGovernorUtils {
 
     public static final String PREF_KEY = "cpu_governor_key";
 
+    public static final String GOV_WALT        = "walt";
     public static final String GOV_SCHEDUTIL   = "schedutil";
     public static final String GOV_PERFORMANCE = "performance";
     public static final String GOV_POWERSAVE   = "powersave";
@@ -28,6 +29,7 @@ public final class CpuGovernorUtils {
     private static final String PATH_POLICY0 = "/sys/devices/system/cpu/cpufreq/policy0/scaling_governor";
     private static final String PATH_POLICY4 = "/sys/devices/system/cpu/cpufreq/policy4/scaling_governor";
     private static final String PATH_POLICY7 = "/sys/devices/system/cpu/cpufreq/policy7/scaling_governor";
+    private static final String PATH_AVAILABLE = "/sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors";
 
     private CpuGovernorUtils() {}
 
@@ -35,6 +37,19 @@ public final class CpuGovernorUtils {
         return FileUtils.fileExists(PATH_POLICY0)
                 && FileUtils.fileExists(PATH_POLICY4)
                 && FileUtils.fileExists(PATH_POLICY7);
+    }
+
+    public static boolean hasGovernor(String governor) {
+        String available = FileUtils.readOneLine(PATH_AVAILABLE);
+        if (available == null || governor == null) return false;
+        for (String token : available.trim().split("\\s+")) {
+            if (governor.equals(token)) return true;
+        }
+        return false;
+    }
+
+    public static String getDefaultGovernor() {
+        return hasGovernor(GOV_WALT) ? GOV_WALT : GOV_SCHEDUTIL;
     }
 
     public static void apply(String governor) {
@@ -48,6 +63,9 @@ public final class CpuGovernorUtils {
     public static void restore(Context context) {
         if (!isSupported()) return;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        apply(prefs.getString(PREF_KEY, GOV_SCHEDUTIL));
+        String defaultGov = getDefaultGovernor();
+        String saved = prefs.getString(PREF_KEY, defaultGov);
+        if (!hasGovernor(saved)) saved = defaultGov;
+        apply(saved);
     }
 }

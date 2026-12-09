@@ -20,8 +20,10 @@ public final class AppPriorityUtils {
 
     public static final String PREF_KEY = "app_priority_key";
 
-    private static final String PATH_TOP_APP    = "/dev/stune/top-app/schedtune.boost";
-    private static final String PATH_FOREGROUND = "/dev/stune/foreground/schedtune.boost";
+    private static final String PATH_TOP_APP_UCLAMP       = "/dev/cpuctl/top-app/cpu.uclamp.min";
+    private static final String PATH_FOREGROUND_UCLAMP    = "/dev/cpuctl/foreground/cpu.uclamp.min";
+    private static final String PATH_TOP_APP_SCHEDTUNE    = "/dev/stune/top-app/schedtune.boost";
+    private static final String PATH_FOREGROUND_SCHEDTUNE = "/dev/stune/foreground/schedtune.boost";
 
     public static final String LEVEL_OFF    = "off";
     public static final String LEVEL_LOW    = "low";
@@ -30,9 +32,16 @@ public final class AppPriorityUtils {
 
     private AppPriorityUtils() {}
 
+    private static String resolveTopAppPath() {
+        return FileUtils.firstExistingPath(PATH_TOP_APP_UCLAMP, PATH_TOP_APP_SCHEDTUNE);
+    }
+
+    private static String resolveForegroundPath() {
+        return FileUtils.firstExistingPath(PATH_FOREGROUND_UCLAMP, PATH_FOREGROUND_SCHEDTUNE);
+    }
+
     public static boolean isSupported() {
-        return FileUtils.fileExists(PATH_TOP_APP)
-                && FileUtils.fileExists(PATH_FOREGROUND);
+        return resolveTopAppPath() != null && resolveForegroundPath() != null;
     }
 
     public static void apply(String level) {
@@ -46,8 +55,15 @@ public final class AppPriorityUtils {
             default:           topApp = 0;  foreground = 0; break;
         }
 
-        FileUtils.writeLine(PATH_TOP_APP,    String.valueOf(topApp));
-        FileUtils.writeLine(PATH_FOREGROUND, String.valueOf(foreground));
+        String topAppPath = resolveTopAppPath();
+        String foregroundPath = resolveForegroundPath();
+        if (topAppPath == null || foregroundPath == null) {
+            Log.w(TAG, "apply: no supported cgroup boost nodes found");
+            return;
+        }
+
+        FileUtils.writeLine(topAppPath,    String.valueOf(topApp));
+        FileUtils.writeLine(foregroundPath, String.valueOf(foreground));
 
         Log.i(TAG, "apply level=" + level + " top-app=" + topApp + " foreground=" + foreground);
     }

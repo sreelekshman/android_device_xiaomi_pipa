@@ -51,7 +51,7 @@ public final class PerformanceResetUtils {
         for (String key : PERF_KEYS) editor.remove(key);
         editor.apply();
 
-        CpuGovernorUtils.apply(CpuGovernorUtils.GOV_SCHEDUTIL);
+        CpuGovernorUtils.apply(CpuGovernorUtils.getDefaultGovernor());
         CpuFreqCapUtils.apply(CpuFreqCapUtils.CAP_NONE);
         GpuGovernorUtils.apply(GpuGovernorUtils.GOV_ADRENO_TZ);
         GpuFreqCapUtils.apply(GpuFreqCapUtils.CAP_NONE);

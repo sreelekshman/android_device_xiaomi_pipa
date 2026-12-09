@@ -12,7 +12,7 @@
         android:title="@string/cpu_governor_title"
         android:entries="@array/cpu_governor_entries"
         android:entryValues="@array/cpu_governor_values"
-        android:defaultValue="schedutil"
+        android:defaultValue="walt"
         android:persistent="true" />
 
     <com.android.settingslib.widget.FooterPreference

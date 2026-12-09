@@ -20,16 +20,23 @@ public final class PreferBigCoresUtils {
 
     public static final String PREF_KEY = "prefer_big_cores_key";
 
-    private static final String PATH = "/proc/sys/kernel/sched_boost";
+    private static final String PATH_612 = "/proc/sys/walt/sched_boost";
+    private static final String PATH_419 = "/proc/sys/kernel/sched_boost";
 
     private PreferBigCoresUtils() {}
 
+    private static String resolvePath() {
+        return FileUtils.firstExistingPath(PATH_612, PATH_419);
+    }
+
     public static boolean isSupported() {
-        return FileUtils.fileExists(PATH);
+        return resolvePath() != null;
     }
 
     public static void apply(boolean enabled) {
-        FileUtils.writeLine(PATH, enabled ? "1" : "0");
+        String path = resolvePath();
+        if (path == null) return;
+        FileUtils.writeLine(path, enabled ? "1" : "0");
         Log.i(TAG, "Prefer big cores: " + enabled);
     }
 

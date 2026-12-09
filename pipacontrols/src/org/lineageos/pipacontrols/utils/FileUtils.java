@@ -25,6 +25,15 @@ public final class FileUtils {
         return new File(path).exists();
     }
 
+    public static String firstExistingPath(String... paths) {
+        for (String path : paths) {
+            if (path != null && new File(path).exists()) {
+                return path;
+            }
+        }
+        return null;
+    }
+
     public static String readOneLine(String path) {
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
             return br.readLine();

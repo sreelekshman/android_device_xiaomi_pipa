@@ -25,17 +25,17 @@ public final class BoostDurationUtils {
     public static final String DURATION_120 = "120";
     public static final String DURATION_200 = "200";
 
-    private static final String PATH = "/sys/devices/system/cpu/cpu_boost/input_boost_ms";
-
     private BoostDurationUtils() {}
 
     public static boolean isSupported() {
-        return FileUtils.fileExists(PATH);
+        return TouchBoostUtils.isSupported();
     }
 
     // Pure write — no side effects on other prefs
     public static void apply(String durationMs) {
-        FileUtils.writeLine(PATH, durationMs);
+        String path = TouchBoostUtils.resolvePath();
+        if (path == null) return;
+        FileUtils.writeLine(path, durationMs);
         Log.i(TAG, "Boost duration applied: " + durationMs + "ms");
     }
 

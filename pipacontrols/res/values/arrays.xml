@@ -34,11 +34,13 @@
 
     <!-- CPU Governor -->
     <string-array name="cpu_governor_entries">
+        <item>@string/cpu_governor_walt</item>
         <item>@string/cpu_governor_schedutil</item>
         <item>@string/cpu_governor_performance</item>
         <item>@string/cpu_governor_powersave</item>
     </string-array>
     <string-array name="cpu_governor_values">
+        <item>walt</item>
         <item>schedutil</item>
         <item>performance</item>
         <item>powersave</item>

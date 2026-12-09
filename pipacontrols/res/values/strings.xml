@@ -109,10 +109,11 @@
     <string name="cpu_governor_title">CPU Governor</string>
     <string name="cpu_governor_summary">Controls how the CPU scales its frequency</string>
     <string name="cpu_governor_not_supported">Not supported by the current kernel</string>
-    <string name="cpu_governor_schedutil">Smart — schedutil (Recommended)</string>
+    <string name="cpu_governor_walt">Smart — WALT (Recommended)</string>
+    <string name="cpu_governor_schedutil">Balanced — schedutil</string>
     <string name="cpu_governor_performance">Performance — always max frequency</string>
     <string name="cpu_governor_powersave">Power Save — always min frequency</string>
-    <string name="cpu_governor_footer"><b>Smart (schedutil)</b> — Scales CPU frequency based on actual scheduler load. Best balance of performance and battery for everyday use.\n\n<b>Performance</b> — Locks all CPU cores to maximum frequency at all times. Most consistent performance but drains battery faster and runs hotter. Recommended for sustained gaming.\n\n<b>Power Save</b> — Locks all cores to minimum frequency. Reduces battery drain significantly but makes the device feel sluggish. Only useful for very light tasks.\n\nNote: The governor may be temporarily overridden by the system during app launches or touch events. This is normal.\n\nReapplied automatically after reboot.</string>
+    <string name="cpu_governor_footer"><b>Smart (WALT)</b> — Qualcomm\'s Window-Assisted Load Tracking governor. Scales CPU frequency quickly and accurately using task demand windows. Best balance of performance and battery for everyday use.\n\n<b>Balanced (schedutil)</b> — Upstream scheduler-driven governor using PELT utilization.\n\n<b>Performance</b> — Locks all CPU cores to maximum frequency at all times. Most consistent performance but drains battery faster and runs hotter. Recommended for sustained gaming.\n\n<b>Power Save</b> — Locks all cores to minimum frequency. Reduces battery drain significantly but makes the device feel sluggish. Only useful for very light tasks.\n\nNote: The governor may be temporarily overridden by the system during app launches or touch events. This is normal.\n\nReapplied automatically after reboot.</string>
 
     <!-- CPU Frequency Cap -->
     <string name="cpu_freq_cap_title">CPU Frequency Cap</string>
@@ -168,7 +169,7 @@
     <string name="cpu_ramp_speed_battery">Battery</string>
     <string name="cpu_ramp_speed_default">Default (Recommended)</string>
     <string name="cpu_ramp_speed_responsive">Responsive</string>
-    <string name="cpu_ramp_speed_footer"><b>Battery</b> — Lower hispeed targets. The CPU ramps up more slowly and conserves power. May feel slightly sluggish during short bursts like opening apps.\n\n<b>Default</b> — Balanced hispeed settings. Works well for general use.\n\n<b>Responsive</b> — Higher hispeed targets and a slower downscale rate. The CPU ramps up faster and stays elevated longer after a spike. Reduces stutter during fast interactions and gaming at the cost of slightly more power usage.\n\nOnly takes effect when CPU Governor is set to Smart (schedutil).\n\nReapplied automatically after reboot.</string>
+    <string name="cpu_ramp_speed_footer"><b>Battery</b> — Lower hispeed targets. The CPU ramps up more slowly and conserves power. May feel slightly sluggish during short bursts like opening apps.\n\n<b>Default</b> — Balanced hispeed settings. Works well for general use.\n\n<b>Responsive</b> — Higher hispeed targets and a slower downscale rate. The CPU ramps up faster and stays elevated longer after a spike. Reduces stutter during fast interactions and gaming at the cost of slightly more power usage.\n\nOnly takes effect when CPU Governor is set to Smart (WALT) or schedutil.\n\nReapplied automatically after reboot.</string>
 
     <!-- Touch Boost -->
     <string name="touch_boost_title">Touch Boost</string>

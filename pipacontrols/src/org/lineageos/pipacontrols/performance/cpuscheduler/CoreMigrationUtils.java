@@ -24,37 +24,68 @@ public final class CoreMigrationUtils {
     public static final String PRESET_DEFAULT      = "default";
     public static final String PRESET_AGGRESSIVE   = "aggressive";
 
-    private static final String PATH_UPMIGRATE        = "/proc/sys/kernel/sched_upmigrate";
-    private static final String PATH_DOWNMIGRATE      = "/proc/sys/kernel/sched_downmigrate";
-    private static final String PATH_GROUP_UPMIGRATE   = "/proc/sys/kernel/sched_group_upmigrate";
-    private static final String PATH_GROUP_DOWNMIGRATE = "/proc/sys/kernel/sched_group_downmigrate";
+    private static final String PATH_UPMIGRATE_612        = "/proc/sys/walt/sched_upmigrate";
+    private static final String PATH_DOWNMIGRATE_612      = "/proc/sys/walt/sched_downmigrate";
+    private static final String PATH_GROUP_UPMIGRATE_612  = "/proc/sys/walt/sched_group_upmigrate";
+    private static final String PATH_GROUP_DOWNMIGRATE_612= "/proc/sys/walt/sched_group_downmigrate";
+
+    private static final String PATH_UPMIGRATE_419        = "/proc/sys/kernel/sched_upmigrate";
+    private static final String PATH_DOWNMIGRATE_419      = "/proc/sys/kernel/sched_downmigrate";
+    private static final String PATH_GROUP_UPMIGRATE_419  = "/proc/sys/kernel/sched_group_upmigrate";
+    private static final String PATH_GROUP_DOWNMIGRATE_419= "/proc/sys/kernel/sched_group_downmigrate";
 
     private CoreMigrationUtils() {}
 
+    private static String resolveUpmigratePath() {
+        return FileUtils.firstExistingPath(PATH_UPMIGRATE_612, PATH_UPMIGRATE_419);
+    }
+
+    private static String resolveDownmigratePath() {
+        return FileUtils.firstExistingPath(PATH_DOWNMIGRATE_612, PATH_DOWNMIGRATE_419);
+    }
+
+    private static String resolveGroupUpmigratePath() {
+        return FileUtils.firstExistingPath(PATH_GROUP_UPMIGRATE_612, PATH_GROUP_UPMIGRATE_419);
+    }
+
+    private static String resolveGroupDownmigratePath() {
+        return FileUtils.firstExistingPath(PATH_GROUP_DOWNMIGRATE_612, PATH_GROUP_DOWNMIGRATE_419);
+    }
+
     public static boolean isSupported() {
-        return FileUtils.fileExists(PATH_UPMIGRATE)
-                && FileUtils.fileExists(PATH_DOWNMIGRATE);
+        return resolveUpmigratePath() != null && resolveDownmigratePath() != null;
+    }
+
+    // Kernel enforces down < up at write time, so retry down-first if raising up is rejected (e.g. conservative -> aggressive)
+    private static void writeThresholdPair(String upPath, String upVal,
+                                           String downPath, String downVal) {
+        if (upPath == null || downPath == null) return;
+        if (FileUtils.writeLine(upPath, upVal)) {
+            FileUtils.writeLine(downPath, downVal);
+        } else {
+            FileUtils.writeLine(downPath, downVal);
+            FileUtils.writeLine(upPath, upVal);
+        }
     }
 
     public static void apply(String preset) {
+        String upPath = resolveUpmigratePath();
+        String downPath = resolveDownmigratePath();
+        String gUpPath = resolveGroupUpmigratePath();
+        String gDownPath = resolveGroupDownmigratePath();
+
         switch (preset) {
             case PRESET_CONSERVATIVE:
-                FileUtils.writeLine(PATH_UPMIGRATE,        "98 98");
-                FileUtils.writeLine(PATH_DOWNMIGRATE,      "90 90");
-                FileUtils.writeLine(PATH_GROUP_UPMIGRATE,  "120");
-                FileUtils.writeLine(PATH_GROUP_DOWNMIGRATE,"100");
+                writeThresholdPair(upPath,  "98 98", downPath,  "90 90");
+                writeThresholdPair(gUpPath, "120",   gDownPath, "100");
                 break;
             case PRESET_AGGRESSIVE:
-                FileUtils.writeLine(PATH_UPMIGRATE,        "85 85");
-                FileUtils.writeLine(PATH_DOWNMIGRATE,      "75 75");
-                FileUtils.writeLine(PATH_GROUP_UPMIGRATE,  "80");
-                FileUtils.writeLine(PATH_GROUP_DOWNMIGRATE,"65");
+                writeThresholdPair(upPath,  "85 85", downPath,  "75 75");
+                writeThresholdPair(gUpPath, "80",    gDownPath, "65");
                 break;
             default: // default
-                FileUtils.writeLine(PATH_UPMIGRATE,        "95 95");
-                FileUtils.writeLine(PATH_DOWNMIGRATE,      "85 85");
-                FileUtils.writeLine(PATH_GROUP_UPMIGRATE,  "100");
-                FileUtils.writeLine(PATH_GROUP_DOWNMIGRATE,"85");
+                writeThresholdPair(upPath,  "95 95", downPath,  "85 85");
+                writeThresholdPair(gUpPath, "100",   gDownPath, "85");
                 break;
         }
         Log.i(TAG, "Core migration preset applied: " + preset);
