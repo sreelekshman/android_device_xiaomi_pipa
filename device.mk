@@ -325,7 +325,6 @@ PRODUCT_PACKAGES += \
     init.qcom.sh
 
 PRODUCT_PACKAGES += \
-    fstab.zram \
     init.device.rc \
     init.qcom.power.rc \
     init.qcom.rc \
