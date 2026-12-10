@@ -64,59 +64,81 @@ time_t last_monitor_activity = 0;
 // Thread synchronization
 pthread_mutex_t kb_mutex = PTHREAD_MUTEX_INITIALIZER;
 pthread_cond_t kb_cond = PTHREAD_COND_INITIALIZER;
+pthread_mutex_t path_mutex = PTHREAD_MUTEX_INITIALIZER;
 bool kb_thread_paused = false;
 
 /**
- * Find the keyboard event input device path
+ * Find the virtual keyboard event input device path, or NULL if not attached.
  */
 char* find_keyboard_input_path() {
-    static char path_buffer[128] = "/dev/input/event12";
+    static char path_buffer[128];
     const char* input_dir = "/dev/input";
     DIR* dir = opendir(input_dir);
-    
+
     if (!dir) {
         LOGE("Failed to open input directory");
-        return path_buffer;
+        return NULL;
     }
-    
+
     FILE* device_file;
     char name_path[128];
     char device_name[256];
     struct dirent* entry;
-    
-    const char* keyboard_identifiers[] = {"xiaomi", "keyboard", "pipa", "XKBD"};
-    const int num_identifiers = 4;
-    
+
     while ((entry = readdir(dir)) != NULL) {
         if (strncmp(entry->d_name, "event", 5) == 0) {
-            snprintf(name_path, sizeof(name_path), 
+            snprintf(name_path, sizeof(name_path),
                      "/sys/class/input/%s/device/name", entry->d_name);
-            
+
             device_file = fopen(name_path, "r");
             if (device_file && fgets(device_name, sizeof(device_name), device_file)) {
-                // Convert to lowercase
+                size_t len = strlen(device_name);
+                while (len > 0 && isspace((unsigned char)device_name[len - 1])) {
+                    device_name[--len] = '\0';
+                }
                 for (char* p = device_name; *p; p++) {
-                    *p = tolower(*p);
+                    *p = tolower((unsigned char)*p);
                 }
-                
-                for (int i = 0; i < num_identifiers; i++) {
-                    if (strstr(device_name, keyboard_identifiers[i])) {
-                        snprintf(path_buffer, sizeof(path_buffer), 
-                                 "/dev/input/%s", entry->d_name);
-                        LOGI("Found keyboard at: %s", path_buffer);
-                        fclose(device_file);
-                        closedir(dir);
-                        return path_buffer;
-                    }
+
+                if (!strstr(device_name, "wakeup") &&
+                    (strcmp(device_name, "xiaomi keyboard") == 0 ||
+                     strstr(device_name, "pipa") ||
+                     strstr(device_name, "xkbd"))) {
+                    snprintf(path_buffer, sizeof(path_buffer),
+                             "/dev/input/%s", entry->d_name);
+                    fclose(device_file);
+                    closedir(dir);
+                    return path_buffer;
                 }
+                fclose(device_file);
+            } else if (device_file) {
                 fclose(device_file);
             }
         }
     }
-    
+
     closedir(dir);
-    LOGW("Could not find keyboard device, using default path");
-    return path_buffer;
+    return NULL;
+}
+
+/**
+ * Check whether the virtual keyboard input node currently exists.
+ */
+bool is_keyboard_connected() {
+    pthread_mutex_lock(&path_mutex);
+    if (EVENT_PATH && access(EVENT_PATH, F_OK) == 0) {
+        pthread_mutex_unlock(&path_mutex);
+        return true;
+    }
+
+    char* found = find_keyboard_input_path();
+    if (found && (!EVENT_PATH || strcmp(EVENT_PATH, found) != 0)) {
+        LOGI("Found keyboard at: %s", found);
+    }
+    EVENT_PATH = found;
+    bool connected = (EVENT_PATH != NULL && access(EVENT_PATH, F_OK) == 0);
+    pthread_mutex_unlock(&path_mutex);
+    return connected;
 }
 
 /**
@@ -140,12 +162,12 @@ void *keyboard_monitor_thread(void *arg) {
     (void)arg;
     
     int connection_state_count = 0;
-    bool last_state = access(EVENT_PATH, F_OK) != -1;
+    bool last_state = is_keyboard_connected();
     
     LOGI("Keyboard monitor thread started");
     
     while (!terminate) {
-        bool current_state = (access(EVENT_PATH, F_OK) != -1);
+        bool current_state = is_keyboard_connected();
         
         // Debounce connection state changes
         if (current_state != last_state) {
@@ -204,7 +226,7 @@ void handle_power_event(char *buffer) {
     
     if (is_wake) {
         LOGI("Wake event - enabling keyboard monitoring");
-        bool keyboard_connected = (access(EVENT_PATH, F_OK) != -1);
+        bool keyboard_connected = is_keyboard_connected();
         LOGI("Keyboard %s on wake", keyboard_connected ? "connected" : "disconnected");
         
         if (keyboard_connected) {
@@ -299,10 +321,6 @@ int main() {
     LOG_IMPORTANT("Xiaomi keyboard service v%s starting at %s", VERSION_STRING, time_str);
     LOG_IMPORTANT("This service is user-controlled via Settings > Connected devices");
 
-    // Find keyboard device
-    EVENT_PATH = find_keyboard_input_path();
-    LOGI("Using keyboard input path: %s", EVENT_PATH);
-
     // Open nanodev
     fd = open(NANODEV_PATH, O_RDWR);
     if (fd == -1) {
@@ -311,10 +329,11 @@ int main() {
     }
 
     // Check initial keyboard status
-    if (access(EVENT_PATH, F_OK) == -1) {
+    if (!is_keyboard_connected()) {
         kb_status = false;
         LOGW("Keyboard not found, starting disabled");
     } else {
+        LOGI("Using keyboard input path: %s", EVENT_PATH);
         LOGI("Keyboard found, starting enabled");
         set_kb_state(true, true);
     }
