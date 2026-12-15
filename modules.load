@@ -2,7 +2,6 @@ phy-msm-snps-hs.ko
 qcom-vadc-common.ko
 qcom-spmi-adc5.ko
 qcom-spmi-adc-tm5.ko
-qpnp-revid.ko
 qpnp-pbs.ko
 qpnp-smb5-main.ko
 qpnp-fg-gen4-main.ko
