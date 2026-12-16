@@ -7,3 +7,8 @@ dontaudit kernel self:qipcrtr_socket create;
 
 # Speaker calibration
 r_dir_file(kernel, vendor_audio_cali_file)
+
+# Touch firmware
+recovery_only(`
+  allow kernel rootfs:system firmware_load;
+')
