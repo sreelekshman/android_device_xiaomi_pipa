@@ -38,7 +38,6 @@ fsa4480_i2c.ko
 msm_ext_display.ko
 msm_drm.ko
 qcom-cpufreq-hw.ko
-zram.ko
 mhi_dev_satellite.ko
 mhi_dev_uci.ko
 mhi.ko
@@ -53,7 +52,6 @@ kryo_arm64_edac.ko
 extcon-usb-gpio.ko
 si_core_module.ko
 aux-bridge.ko
-hwmon.ko
 msm_show_resume_irq.ko
 leds-qcom-flash.ko
 leds-qcom-lpg.ko
@@ -131,7 +129,6 @@ phy-generic.ko
 nb7vpq904m.ko
 qcom-spmi-wled.ko
 msm_sysstats.ko
-zsmalloc.ko
 mac80211.ko
 qrtr-mhi.ko
 qrtr-smd.ko
