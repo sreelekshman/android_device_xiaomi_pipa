@@ -7,9 +7,8 @@ package org.lineageos.settings.thermal;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.widget.CompoundButton;
-import android.widget.CompoundButton.OnCheckedChangeListener;
 
+import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceManager;
 
@@ -19,7 +18,8 @@ import org.lineageos.settings.R;
 import org.lineageos.settings.widget.SeekBarPreference;
 
 public class TouchSettingsFragment extends PreferenceFragmentCompat
-        implements SharedPreferences.OnSharedPreferenceChangeListener, OnCheckedChangeListener {
+        implements SharedPreferences.OnSharedPreferenceChangeListener,
+        Preference.OnPreferenceChangeListener {
 
     private SharedPreferences mSharedPrefs;
     private SeekBarPreference mTouchSensitivity;
@@ -43,7 +43,7 @@ public class TouchSettingsFragment extends PreferenceFragmentCompat
         setHasOptionsMenu(true);
 
         mGameMode = findPreference(Constants.PREF_TOUCH_GAME_MODE);
-        mGameMode.addOnSwitchChangeListener(this);
+        mGameMode.setOnPreferenceChangeListener(this);
 
         mTouchResistant = findPreference(Constants.PREF_TOUCH_RESISTANT);
         mTouchResponse = findPreference(Constants.PREF_TOUCH_RESPONSE);
@@ -87,11 +87,12 @@ public class TouchSettingsFragment extends PreferenceFragmentCompat
     }
 
     @Override
-    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-        mGameMode.setChecked(isChecked);
-        mTouchSensitivity.setEnabled(isChecked);
-        mTouchResponse.setEnabled(isChecked);
-        mTouchResistant.setEnabled(isChecked);
+    public boolean onPreferenceChange(Preference preference, Object newValue) {
+        boolean enabled = (Boolean) newValue;
+        mTouchSensitivity.setEnabled(enabled);
+        mTouchResponse.setEnabled(enabled);
+        mTouchResistant.setEnabled(enabled);
+        return true;
     }
 
     private void updateDefaults() {
