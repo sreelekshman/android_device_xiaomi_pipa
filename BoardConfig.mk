@@ -189,7 +189,7 @@ SOONG_CONFIG_XIAOMI_KONA_PARTITION_SCHEME := a
 endif
 
 # Security patch level
-VENDOR_SECURITY_PATCH := 2025-04-01
+VENDOR_SECURITY_PATCH := 2026-02-01
 
 # Sepolicy
 include device/lineage/sepolicy/libion/sepolicy.mk
