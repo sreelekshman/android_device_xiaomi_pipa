@@ -8,6 +8,9 @@ dontaudit kernel self:qipcrtr_socket create;
 # Speaker calibration
 r_dir_file(kernel, vendor_audio_cali_file)
 
+# Firmware
+allow kernel { vendor_configs_file vendor_firmware_file }:system firmware_load;
+
 # Touch firmware
 recovery_only(`
   allow kernel rootfs:system firmware_load;
