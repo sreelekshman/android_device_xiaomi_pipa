@@ -114,6 +114,7 @@ qti_userspace_cdev.ko
 thermal_config.ko
 thermal_pause.ko
 qti_thermal_vendor_hooks.ko
+mi_thermal_interface.ko
 msm_lmh_dcvs.ko
 qti_qmi_sensor.ko
 cpu_voltage_cooling.ko
