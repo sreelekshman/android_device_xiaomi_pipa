@@ -17,11 +17,6 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.hardware.input.InputManager;
-import android.view.InputDevice;
-
-import java.util.Locale;
-import java.util.Set;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -59,6 +54,7 @@ public class PenChargingService extends Service {
     private static final int BATTERY_LEVEL_UNKNOWN = Integer.MIN_VALUE;
     private static final int LOW_BATTERY_THRESHOLD = 15;
     private static final int CRITICAL_BATTERY_THRESHOLD = 5;
+    private static final int DEVICE_CLASS_DIGITAL_PEN = 0x051C;
 
     public static final String PREF_STYLUS_CHARGING_NOTIF = "stylus_charging_notification_key";
 
@@ -74,7 +70,6 @@ public class PenChargingService extends Service {
     private boolean mHasShown100PercentPopup = false;
     private int mLastBatteryLevel = BATTERY_LEVEL_UNKNOWN;
     private Long mFirstSeen99AtMs = null;
-    private String mStylusDeviceName = null;
 
     private final Runnable mPollRunnable = new Runnable() {
         @Override
@@ -95,11 +90,6 @@ public class PenChargingService extends Service {
             } else if (Intent.ACTION_SCREEN_OFF.equals(action)) {
                 if (PenChargingManager.DEBUG) Log.d(TAG, "Screen turned OFF, pausing active monitoring");
                 pauseMonitoring();
-            } else if (BluetoothDevice.ACTION_ACL_CONNECTED.equals(action)) {
-                handleBluetoothConnected(intent);
-            } else if (BluetoothDevice.ACTION_ACL_DISCONNECTED.equals(action) ||
-                       BluetoothDevice.ACTION_BATTERY_LEVEL_CHANGED.equals(action)) {
-                updateChargingStatus();
             } else if (ACTION_SHOW_STYLUS_POPUP.equals(action)) {
                 handleManualPopupRequest(intent);
             }
@@ -190,9 +180,6 @@ public class PenChargingService extends Service {
         IntentFilter filter = new IntentFilter();
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
-        filter.addAction(BluetoothDevice.ACTION_ACL_CONNECTED);
-        filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
-        filter.addAction(BluetoothDevice.ACTION_BATTERY_LEVEL_CHANGED);
         filter.addAction(ACTION_SHOW_STYLUS_POPUP);
         registerReceiver(mStateReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
     }
@@ -223,92 +210,20 @@ public class PenChargingService extends Service {
         mFirstSeen99AtMs = null;
     }
 
-    private void handleBluetoothConnected(Intent intent) {
-        BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
-        if (device != null) {
-            String devName = device.getAlias() != null ? device.getAlias() : device.getName();
-            if (devName != null) {
-                String lower = devName.toLowerCase(Locale.ROOT);
-                if (lower.contains("pen") || lower.contains("stylus")) {
-                    mStylusDeviceName = devName;
+    private String getStylusDeviceName() {
+        BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (adapter != null) {
+            for (BluetoothDevice device : adapter.getBondedDevices()) {
+                BluetoothClass btClass = device.getBluetoothClass();
+                if (btClass != null && btClass.getDeviceClass() == DEVICE_CLASS_DIGITAL_PEN) {
+                    String name = device.getAlias();
+                    if (name != null && !name.isEmpty()) {
+                        return name;
+                    }
                 }
             }
-        }
-        String name = getStylusDeviceName();
-        PenChargingManager.PenChargingStatus status = PenChargingManager.getStatus(this);
-
-        // ACTION_ACL_CONNECTED fires for every Bluetooth device (earbuds,
-        // watches, ...). Only react when the wireless charging hardware has
-        // actually confirmed a stylus on the pill.
-        if (status == null || !status.isConnected) {
-            return;
-        }
-
-        int level = status.batteryLevel;
-        if (status.isCharging) {
-            mPillController.showPopup(level >= 100 ? StylusState.FULLY_CHARGED : StylusState.CHARGING, level, name);
-        } else {
-            mPillController.showPopup(StylusState.CONNECTED, level, name);
-        }
-    }
-
-    private String getStylusDeviceName() {
-        if (mStylusDeviceName != null && !mStylusDeviceName.isEmpty()) {
-            return mStylusDeviceName;
-        }
-        mStylusDeviceName = queryBluetoothStylusName();
-        if (mStylusDeviceName != null && !mStylusDeviceName.isEmpty()) {
-            return mStylusDeviceName;
         }
         return getString(R.string.stylus_title);
-    }
-
-    private String queryBluetoothStylusName() {
-        try {
-            BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
-            if (adapter != null && adapter.isEnabled()) {
-                Set<BluetoothDevice> bondedDevices = adapter.getBondedDevices();
-                if (bondedDevices != null) {
-                    for (BluetoothDevice device : bondedDevices) {
-                        String name = device.getAlias() != null ? device.getAlias() : device.getName();
-                        if (name != null) {
-                            String lower = name.toLowerCase(Locale.ROOT);
-                            if (lower.contains("pen") || lower.contains("stylus")) {
-                                return name;
-                            }
-                        }
-                    }
-                    for (BluetoothDevice device : bondedDevices) {
-                        if (device.getBluetoothClass() != null &&
-                                device.getBluetoothClass().getMajorDeviceClass() == BluetoothClass.Device.Major.PERIPHERAL) {
-                            String name = device.getAlias() != null ? device.getAlias() : device.getName();
-                            if (name != null && !name.toLowerCase(Locale.ROOT).contains("keyboard")) {
-                                return name;
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            Log.w(TAG, "Failed to query Bluetooth stylus name", e);
-        }
-
-        try {
-            InputManager inputManager = (InputManager) getSystemService(Context.INPUT_SERVICE);
-            if (inputManager != null) {
-                for (int id : inputManager.getInputDeviceIds()) {
-                    InputDevice dev = inputManager.getInputDevice(id);
-                    if (dev != null && (dev.getSources() & InputDevice.SOURCE_STYLUS) != 0) {
-                        String devName = dev.getName();
-                        if (devName != null && !devName.isEmpty() && !devName.equalsIgnoreCase("pen")) {
-                            return devName;
-                        }
-                    }
-                }
-            }
-        } catch (Exception ignored) {}
-
-        return null;
     }
 
     private void handleManualPopupRequest(Intent intent) {
@@ -345,7 +260,6 @@ public class PenChargingService extends Service {
 
     private void updateChargingStatus() {
         PenChargingManager.PenChargingStatus status = PenChargingManager.getStatus(this);
-        String penName = getStylusDeviceName();
         boolean isAttached = (status != null && status.isConnected);
 
         if (mWasAttached != isAttached) {
@@ -357,7 +271,7 @@ public class PenChargingService extends Service {
                 if (mLastBatteryLevel >= 0 && mLastBatteryLevel <= LOW_BATTERY_THRESHOLD && isPopupEnabled()) {
                     StylusState detachState = (mLastBatteryLevel <= CRITICAL_BATTERY_THRESHOLD)
                             ? StylusState.CRITICAL_BATTERY : StylusState.LOW_BATTERY;
-                    mPillController.showPopup(detachState, mLastBatteryLevel, penName);
+                    mPillController.showPopup(detachState, mLastBatteryLevel, getStylusDeviceName());
                 }
                 hideNotification();
                 mWasCharging = false;
@@ -401,7 +315,7 @@ public class PenChargingService extends Service {
             mLastBatteryLevel = displayLevel;
             if (isPopupEnabled()) {
                 StylusState state = (displayLevel >= 100) ? StylusState.FULLY_CHARGED : StylusState.CHARGING;
-                mPillController.showPopup(state, displayLevel, penName);
+                mPillController.showPopup(state, displayLevel, getStylusDeviceName());
             }
 
             if (displayLevel >= 100) {
@@ -417,7 +331,7 @@ public class PenChargingService extends Service {
                     mHasShown100PercentPopup = true;
                     if (isPopupEnabled()) {
                         Log.i(TAG, "Stylus reached 100% -> Triggering full charge popup");
-                        mPillController.showPopup(StylusState.FULLY_CHARGED, 100, penName);
+                        mPillController.showPopup(StylusState.FULLY_CHARGED, 100, getStylusDeviceName());
                     }
                 }
             }
