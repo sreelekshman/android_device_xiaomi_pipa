@@ -71,6 +71,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('gettid: 1'),
     'vendor/etc/seccomp_policy/codec2.vendor.base-arm.policy': blob_fixup()
         .regex_replace(r'mremap: arg3 == 3\n', 'mremap: arg3 == 3 || arg3 == MREMAP_MAYMOVE\n'),
+    'vendor/etc/thermald-devices.conf': blob_fixup()
+        .regex_replace('thermal-devfreq-0', 'gpu'),
     ('vendor/lib/libC2D2.so', 'vendor/lib/libc2d30_bltlib.so'): blob_fixup()
         .replace_needed('libgsl.so', 'libgsl_c2d.so'),
     'vendor/lib64/libcamera2ndk_vendor-v33.so': blob_fixup()
