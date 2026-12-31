@@ -77,6 +77,18 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libgsl.so', 'libgsl_c2d.so'),
     'vendor/lib64/libcamera2ndk_vendor-v33.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
+    'vendor/lib64/libipebpsstriping.so': blob_fixup()
+        .sig_replace('40 95 02 00 00 00 00 00 40 95 02 00 00 00 00 00', 'a4 95 02 00 00 00 00 00 a4 95 02 00 00 00 00 00')
+        .sig_replace('a7 ca 41 79 e3 3f 00 32', 'b9 44 00 14 e3 3f 00 32')
+        .sig_replace(
+            '10 00 00 d0 11 92 41 f9 10 82 0c 91 20 02 1f d6' + ' 00' * 100,
+            '10 00 00 d0 11 92 41 f9 10 82 0c 91 20 02 1f d6'
+            'a7 ae c0 79 a5 c2 c0 79 ff 00 05 6b e7 c0 85 1a a5 4a c0 79'
+            'ff 08 05 6b 2b 02 00 54 a5 aa 40 79 bf 3c 00 71 c1 00 00 54'
+            'a5 ae c0 79 ff 08 05 6b 6c 00 00 54 05 04 80 52 e5 37 04 79'
+            'a5 be 40 79 bf 3c 00 71 c1 00 00 54 a5 c2 c0 79 ff 08 05 6b'
+            '6c 00 00 54 05 04 80 52 e5 3b 04 79 a7 ca 41 79 30 bb ff 17',
+        ),
     'vendor/lib64/libstfaceunlockppl.so': blob_fixup()
         .sig_replace('fd 7b bd a9 fd 03 00 91 f3 53 01 a9 f4 03 00 aa f3 03 01 aa 40 84 02 b0', '00 00 80 52 c0 03 5f d6 1f 20 03 d5 1f 20 03 d5 1f 20 03 d5 1f 20 03 d5')
         .sig_replace('fd 7b bb a9 fd 03 00 91 f3 53 01 a9 a0 17 00 f9 5b c3 ff 97 a1 17 40 f9', '00 00 80 52 c0 03 5f d6 1f 20 03 d5 1f 20 03 d5 1f 20 03 d5 1f 20 03 d5')
